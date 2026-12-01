@@ -3,7 +3,7 @@
 自分で作ったドライブルートを登録し、「走って楽しい度合い」を数値で採点・比較する Web API と地図の画面です。
 
 - 地図の画面：https://drive-spot-api.onrender.com/map
-- API の仕様書(Swagger UI)：https://drive-spot-api.onrender.com/docs
+- API の仕様書（Swagger UI）：https://drive-spot-api.onrender.com/docs
 
 ※ 無料プランで動かしているため、しばらくアクセスがないと、最初の表示に1分ほどかかることがあります。
 
@@ -137,7 +137,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 3. 環境変数ファイルを用意（中身は下の「環境変数」を参照）
+# 3. 環境変数ファイルを用意し、エディタで開いて値を書き換える（書き方は下の「環境変数」を参照）
 cp .env.example .env
 
 # 4. PostgreSQL を起動
@@ -151,6 +151,7 @@ uvicorn app.main:app --reload
 ```
 
 ### 環境変数（.env）
+手順3で作った `.env` をエディタで開き、各行の `=` の右側を次のように書き換えます。
 
 | 名前 | 内容 |
 | --- | --- |
@@ -213,3 +214,4 @@ pytest
 - 出発地・目的地・経由地点を地図上で選ぶ：今は座標を入力して各地点を登録していますが、地図をクリックして地点を選択できるようにしたいです。
 - 地図で2本以上のルートを並べて比べる：今は1本ずつしか地図に描けないため、選んだ数本を重ねて表示し、点数と道の形を見比べられるようにしたいです。
 - 地図に出発地・目的地のピンを表示する：道の向き（どちらから走り始めるか）がわかるようにします。
+- AWSへのデプロイ：今はRenderで公開していますが、AWS SAAで学んだ知識を実際に使うため、今のDockerイメージをそのまま動かせるECS（Fargate）と、RDS（PostgreSQL）で動かす構成を考えています。
