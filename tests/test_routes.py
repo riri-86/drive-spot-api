@@ -206,8 +206,8 @@ def test_list_routes_sorted_by_length_desc(client, monkeypatch):
     assert [route["name"] for route in response.json()] == ["長いルート", "短いルート"]
 
 
-def test_list_routes_rekects_unknown_sort(client):
-    response = client.get("routes?sort=name")
+def test_list_routes_rejects_unknown_sort(client):
+    response = client.get("/routes?sort=name")
 
     assert response.status_code == 422
 
