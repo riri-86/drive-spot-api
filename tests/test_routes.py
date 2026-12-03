@@ -59,6 +59,21 @@ def test_create_route_returns_422_when_start_equals_end(client,monkeypatch):
     assert "迂回率" in response.json()["detail"]
 
 
+def test_create_route_rejects_destination_lat_out_of_range(client, monkeypatch):
+    calls = []
+
+    def fake_fetch_route_steps(origin, destination, vias):
+        calls.append(1)
+        return [STEP_NORTH, STEP_EAST]
+
+    monkeypatch.setattr(routes_router, "fetch_route_steps", fake_fetch_route_steps)
+
+    response = client.post("/routes", json={**ROUTE_DATA, "destination_lat": 91})
+
+    assert response.status_code == 422
+    assert calls == []
+
+
 def test_create_route_pass_vias_in_order(client, monkeypatch):
     sent = {}
 
